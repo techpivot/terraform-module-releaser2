@@ -8,3 +8,5 @@ terraform {
 
   required_version = ">= 0.12"
 }
+
+# Key rotation period can be set
