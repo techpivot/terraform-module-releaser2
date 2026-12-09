@@ -8,3 +8,5 @@ terraform {
 
   required_version = ">= 0.12"
 }
+
+# The deprecated key_policy variable is removed
