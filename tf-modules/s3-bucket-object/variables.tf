@@ -153,3 +153,5 @@ variable "override_default_tags" {
   type        = bool
   default     = false
 }
+
+# Object keys are validated against the allowed prefix
