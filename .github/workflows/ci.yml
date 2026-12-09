@@ -39,6 +39,12 @@ jobs:
         id: npm-package
         run: npm run package
 
+      # PRIVATE TEST HARNESS: print the payload fields the action's guard reads, for each event type
+      - name: Show Event Payload Fields
+        id: show-payload
+        run: |
+          jq -c '{action, pr: (.pull_request | {number, title: (.title|type), body: (.body|type), base_ref: .base.ref, has_merged: has("merged"), merged, has_merge_commit_sha: has("merge_commit_sha"), merge_commit_sha: (.merge_commit_sha|type)}), repository: .repository.full_name}' "$GITHUB_EVENT_PATH"
+
       - name: Test Local Action
         id: test-action
         uses: ./
