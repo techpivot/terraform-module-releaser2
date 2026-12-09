@@ -2,11 +2,10 @@ name: Continuous Integration
 
 on:
   pull_request:
-    # Note: We only test our internal action locally in the pull request branch to avoid
-    # actually creating releases for terraform modules in this primary github action
-    # repository. Thus, we ensure that the "closed" option is not present. Separately,
-    # we test the action as designed in a separate terraform-module repository.
-    types: [opened, reopened, synchronize]
+    # PRIVATE TEST HARNESS (terraform-module-releaser2 only; never merge upstream).
+    # "closed" lets a merged pull request cut real tags and releases here, and "edited"
+    # re-runs the release plan whenever the pull request title changes.
+    types: [opened, reopened, synchronize, edited, closed]
     branches:
       - main
 
@@ -45,12 +44,13 @@ jobs:
         uses: ./
         with:
           semver-mode: conventional-commits
+          analyze-pr-title: true
           default-first-tag: v1.0.0
-          disable-wiki: false
+          disable-wiki: true # Wikis are unavailable for private repositories on this plan
           wiki-sidebar-changelog-max: 10
           delete-legacy-tags: false # Note: We don't want to delete tags in this repository
           terraform-docs-version: v0.21.0
-          module-path-ignore: tf-modules/kms/examples/complete,tf-modules/zoo,tf-modules/animal,tf-modules/s3-bucket-object
+          module-path-ignore: tf-modules/kms/examples/complete,tf-modules/zoo,tf-modules/animal
           module-change-exclude-patterns: .gitignore,*.md,*.tftest.hcl,tests/**,examples/**
           module-asset-exclude-patterns: .gitignore,*.md,*.tftest.hcl,tests/**
           use-ssh-source-format: true
