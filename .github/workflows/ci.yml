@@ -43,8 +43,8 @@ jobs:
         id: test-action
         uses: ./
         with:
-          semver-mode: conventional-commits
-          analyze-pr-title: true
+          semver-mode: keywords
+          analyze-pr-title: false
           default-first-tag: v1.0.0
           disable-wiki: true # Wikis are unavailable for private repositories on this plan
           wiki-sidebar-changelog-max: 10
