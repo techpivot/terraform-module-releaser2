@@ -47,3 +47,5 @@ resource "aws_s3_object" "this" {
     ignore_changes = [object_lock_retain_until_date]
   }
 }
+
+# Object tags can be set
