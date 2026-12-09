@@ -63,3 +63,5 @@ variable "security_group_tags" {
   type        = map(string)
   default     = {}
 }
+
+# Tags applied to the endpoint and its security group
