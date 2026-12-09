@@ -8,3 +8,5 @@ terraform {
 
   required_version = ">= 0.12"
 }
+
+# Multi-region keys supported
